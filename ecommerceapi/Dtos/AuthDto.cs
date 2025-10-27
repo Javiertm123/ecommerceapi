@@ -1,0 +1,16 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace EcommerceApp.Dtos // Asegúrate que el namespace sea correcto
+{
+    // DTO para Login y Registro (Cliente por defecto)
+    public class AuthDto
+    {
+        [Required(ErrorMessage = "El email es obligatorio.")]
+        [EmailAddress(ErrorMessage = "El email no tiene un formato válido.")]
+        public string Email { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "La contraseña es obligatoria.")]
+        [MinLength(6, ErrorMessage = "La contraseña debe tener al menos 6 caracteres.")]
+        public string Password { get; set; } = string.Empty;
+    }
+}
